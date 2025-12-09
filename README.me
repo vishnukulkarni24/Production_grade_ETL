@@ -1,0 +1,43 @@
+                 ┌───────────────────────────┐
+                 │   Start PyFlow Pipeline   │
+                 └───────────────┬───────────┘
+                                 │
+                         Load config.yaml
+                                 │
+                                 ▼
+                    ┌───────────────────────────┐
+                    │    Choose Extractor       │
+                    │   (CSV / JSON / Parquet)  │
+                    └───────────────┬───────────┘
+                                    │
+                                    ▼
+                          Extract Data/Chunk
+                                    │
+                                    ▼
+                     ┌───────────────────────────┐
+                     │      DataTransformer       │
+                     │  - Missing values          │
+                     │  - Outliers               │
+                     │  - Date parsing           │
+                     │  - Deduplication          │
+                     └───────────────┬───────────┘
+                                     │
+                                     ▼
+                          Run DataValidator
+                   (schema, dates, types, email, phone)
+                                     │
+                                     ▼
+                        ┌──────────────────────┐
+                        │     Choose Loader    │
+                        │  (MySQL / Postgres)  │
+                        └───────────┬──────────┘
+                                    │
+                                    ▼
+                        Batch Insert → 1000 rows
+                     Retry Logic → 2s → 4s → 8s
+                                    │
+                                    ▼
+                         Log Success/Failures
+                                    │
+                                    ▼
+                           Pipeline Completed
